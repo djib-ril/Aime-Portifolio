@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUGISHA Aime — ePortfolio</title>
+<link rel="shortcut icon" href="https://cdn.pixabay.com/photo/2024/10/22/12/41/m-9139533_1280.png" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a4a8a;
+    --sky: #4a90d9;
+    --light: #e8f1fb;
+    --white: #f9fbff;
+    --gold: #c8a84b;
+    --text: #1e2d45;
+    --muted: #6b7f99;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(74,144,217,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--sky); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(26,74,138,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(74,144,217,0.15) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,144,217,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,144,217,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(74,144,217,0.15);
+    border: 1px solid rgba(74,144,217,0.4);
+    color: var(--sky);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-name span {
+    color: var(--sky);
+  }
+
+  .hero-school {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--sky);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.9rem 2.5rem;
+    border-radius: 2px;
+    animation: fadeUp 0.8s 0.45s ease both;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .hero-btn:hover { background: var(--blue); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--sky), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--sky), var(--gold));
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-card {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--sky), var(--gold));
+  }
+
+  .about-stat {
+    margin-bottom: 2rem;
+  }
+
+  .about-stat:last-child { margin-bottom: 0; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--sky);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* EDUCATION */
+  #education {
+    background: var(--light);
+  }
+
+  .edu-block {
+    background: white;
+    border-radius: 4px;
+    padding: 2.5rem;
+    border-left: 4px solid var(--sky);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+  }
+
+  .edu-school {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-sub {
+    font-size: 0.85rem;
+    color: var(--sky);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .edu-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    background: var(--light);
+    color: var(--blue);
+    border: 1px solid rgba(74,144,217,0.3);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--white);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: white;
+    border: 1px solid rgba(74,144,217,0.15);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(26,74,138,0.12);
+  }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .skill-bar {
+    margin-top: 1rem;
+    height: 3px;
+    background: var(--light);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--sky), var(--gold));
+    border-radius: 2px;
+    transform-origin: left;
+    animation: fillBar 1.2s ease both;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--navy);
+    color: white;
+  }
+
+  #projects .section-title {
+    color: white;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(74,144,217,0.2);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .project-card:hover {
+    background: rgba(74,144,217,0.1);
+    border-color: rgba(74,144,217,0.5);
+  }
+
+  .project-type {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* GOALS */
+  #goals {
+    background: var(--light);
+  }
+
+  .goals-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .goal-block {
+    background: white;
+    border-radius: 4px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .goal-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--light);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+    z-index: 0;
+  }
+
+  .goal-content { position: relative; z-index: 1; }
+
+  .goal-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .goal-dot {
+    width: 8px; height: 8px;
+    background: var(--sky);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .goal-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+  }
+
+  #contact .section-title { color: white; }
+  #contact .section-label { color: var(--sky); }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 3rem;
+    margin-top: -2rem;
+  }
+
+  .contact-items {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(74,144,217,0.25);
+    border-radius: 4px;
+    padding: 1.5rem 2.5rem;
+    min-width: 200px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--sky);
+    background: rgba(74,144,217,0.1);
+  }
+
+  .contact-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-val {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* FOOTER */
+  footer {
+    background: rgba(0,0,0,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollAnim {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.3); }
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 0 1.5rem; }
+    .about-grid, .goals-layout { grid-template-columns: 1fr; }
+    .about-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+   
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Activities</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content"><br>
+    <h1 class="hero-name"><br>MUGISHA<br><span>Aime</span></h1>
+   
+    <p class="hero-school">Agahozo-Shalom Youth Village</p>
+    <p class="hero-tagline">“If there is no struggle, there is no progress.”</p><p class="hero-tagline">It always seems impossible until it’s done</p>
+    <p class="hero-tagline">Life isn’t about waiting for the storm to pass; it’s about learning to dance in the rain</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">Who I Am</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="divider"></div>
+        <p>I am MUGISHA Aime, a dedicated and motivated student at Agahozo-Shalom Youth Village. Raised with a deep sense of purpose, I believe that education is the most powerful tool for transformation — both personal and communal.</p>
+        <p>I am passionate about learning, leadership, and personal development. Every challenge I face is an opportunity to grow stronger, think deeper, and serve better. I hold integrity and hard work at the core of everything I do.</p>
+        <p>My journey at Agahozo-Shalom Youth Village has shaped me into a resilient, community-minded individual who strives to make a meaningful difference in the world.</p>
+      </div>
+    
+        </div>
+        <div class="about-stat">
+          <div class="stat-num" style="font-size:1.8rem; color: var(--sky);">Impact</div>
+          <div class="stat-label">The Goal of Everything I Do</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label reveal">Academic Background</p>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="divider reveal"></div>
+    <div class="edu-block reveal">
+      <div class="edu-school">Agahozo-Shalom Youth Village</div>
+      <div class="edu-sub">Secondary School · Rwanda</div>
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.7;">A transformative residential community dedicated to educating and healing young Rwandans, providing not only academics but also leadership, character, and life skills for a generation of change-makers.</p>
+      <div class="edu-interests">
+        <span class="tag">History</span>
+        <span class="tag">Geography</span>
+        <span class="tag">Literature</span>
+        <span class="tag">Psychology</span>
+      </div>
+    </div>
+    <div class="edu-block reveal" style="border-left-color: var(--gold);">
+      <div class="edu-school" style="font-size:1.2rem;"> Achievements</div>
+      <div class="edu-sub">To Be Updated</div>
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.7;">Academic awards, certificates, and recognitions will be added here as the journey continues. Every achievement is a milestone in the pursuit of excellence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label reveal">What I Bring</p>
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="divider reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon"></div>
+        <div class="skill-name">Communication</div>
+        <div class="skill-desc">Ability to express ideas clearly and confidently, both in writing and in person, across diverse audiences.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-name">Teamwork</div>
+        <div class="skill-desc">Collaborative spirit with the ability to contribute effectively within groups toward shared goals and community outcomes.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-name">Leadership</div>
+        <div class="skill-desc">Demonstrated ability to inspire, guide, and motivate others while taking initiative in challenging situations.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        
+        <div class="skill-name">Photography/ Videography</div>
+        <div class="skill-desc">As ap hotographer, I capture moments with intention, using light, composition, and
+ perspective to tell compelling visual stories.<br><br> As a videographer, I transform those stories into dynamic narratives, blending movement, sound, and creative camera work to evoke emotion. Through careful editing, I refine both photos and videos, ensuring each piece communicates its message with clarity and impact.
+</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        
+        <div class="skill-name">Problem-Solving</div>
+        <div class="skill-desc">Analytical thinker with the capacity to identify challenges and develop creative, practical solutions.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card reveal">
+        
+        <div class="skill-name">Continuous Learning</div>
+        <div class="skill-desc">A growth mindset that drives constant curiosity, self-improvement, and openness to new knowledge and perspectives.</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / ACTIVITIES -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label reveal" style="color:var(--gold)">What I've Done</p>
+    <h2 class="section-title reveal">Projects & Activities</h2>
+    <div class="divider reveal"></div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-type">Academic Project</div>
+        <div class="project-title">School Research & Presentations</div>
+        <div class="project-desc">Participated in structured academic projects and presentations, developing research, writing, and public speaking skills in a collaborative school environment.</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-type">Community Service</div>
+        <div class="project-title">Community Engagement</div>
+        <div class="project-desc">Actively involved in community service initiatives at Agahozo-Shalom, contributing time and effort to improve the lives of fellow students and surrounding communities.</div>
+      </div>
+      
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="section-inner">
+    <p class="section-label reveal">Looking Forward</p>
+    <h2 class="section-title reveal">My Goals</h2>
+    <div class="divider reveal"></div>
+    <div class="goals-layout">
+      <div class="goal-block reveal">
+        <div class="goal-number">01</div>
+        <div class="goal-content">
+          <div class="goal-title"><div class="goal-dot"></div> University Education</div>
+          <div class="goal-desc">My immediate goal is to continue my education at a respected university where I can deepen my knowledge, develop expertise in my chosen field, and prepare myself to contribute meaningfully to society.</div>
+        </div>
+      </div>
+      <div class="goal-block reveal">
+        <div class="goal-number">02</div>
+        <div class="goal-content">
+          <div class="goal-title"><div class="goal-dot"></div> Professional Excellence</div>
+          <div class="goal-desc">I aspire to build a distinguished career that aligns with my passions — one that challenges me to grow professionally while allowing me to deliver real, measurable impact in my community and beyond.</div>
+        </div>
+      </div>
+     
+        
+        <div class="goal-content">
+          </div> 
+        </div>
+      </div>
+      <div class="goal-block reveal">
+        <div class="goal-number">03</div>
+        <div class="goal-content">
+          <div class="goal-title"><div class="goal-dot"></div> Lifelong Growth</div>
+          <div class="goal-desc">I commit to being a lifelong learner — always seeking new knowledge, embracing challenges, and continuing to improve so I can serve with greater wisdom, empathy, and effectiveness each year.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Contact</h2>
+    <p class="contact-tagline reveal">Open to scholarships, university applications, business and meaningful connections.</p>
+    <div class="contact-items reveal">
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">aimemugisha128@gmail.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        
+      <div class="contact-item">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">linkedin.com/in/mugisha-aime-ba7a04373</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 MUGISHA Aime · Agahozo-Shalom Youth Village · Rwanda
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
